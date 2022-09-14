@@ -13,3 +13,20 @@
         props['macro'][macroIndex]['replacement'] = 'VALUE';           // the value of the macro
         PropsFileReader.processMacroPart(props, macroIndex);
 ```
+
+
+***
+
+# How to add an undefined macro
+- Undefined macros fetch values from other `*.properties` files. When the `ui.properties` file is read, any macro enclosed in `${}` will be replaced by the value fetched from the corresponding `*.properties` file.
+
+### Template
+```
+@MACRO MACRO_NAME = (NAME_OF_PROPERTY FROM /path/to/*.properties)
+```
+
+### Example
+```
+@MACRO BMS_PORT = (BMSDataService.data.port FROM /opt/config/BMSServer.properties)
+```
+- This macro, defined as `BMS_PORT`, fetches the value of the `BMSDataService.data.port` property from `/opt/config/BMSServer.properties`
